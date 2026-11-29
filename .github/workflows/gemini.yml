@@ -1,0 +1,33 @@
+name: gemini-img
+on:
+  push:
+    branches: [imggen]
+    paths: ['gemini_prompts.json']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: gemini-img
+  cancel-in-progress: false
+jobs:
+  gen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: generate
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          mkdir -p out
+          if [ -z "$GEMINI_API_KEY" ]; then echo "no secret GEMINI_API_KEY" > out/log.txt; else python3 tools/gemini_gen.py gemini_prompts.json out > out/log.txt 2>&1 || true; fi
+          cat out/log.txt
+      - name: publish
+        run: |
+          cp out/log.txt /tmp/; cp -r out /tmp/out
+          git config user.name bot; git config user.email bot@users.noreply.github.com
+          git fetch origin imggen-out || true
+          git checkout -B imggen-out origin/imggen-out 2>/dev/null || git checkout --orphan imggen-out
+          git rm -rq --cached . 2>/dev/null || true
+          mkdir -p gemini && cp -r /tmp/out/* gemini/
+          git add gemini && git commit -qm "gemini run $GITHUB_RUN_ID" --allow-empty && git push -q origin imggen-out
