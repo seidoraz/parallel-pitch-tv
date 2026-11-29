@@ -1,0 +1,3 @@
+sdxl_lightning messi_cheer 312s
+sdxl_lightning ronaldo_angry 248s
+sdxl_lightning bg_dressing 244s

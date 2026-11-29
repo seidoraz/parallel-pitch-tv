@@ -1,0 +1,3 @@
+sdxl_lightning messi_shock 352s
+sdxl_lightning ronaldo_siu 286s
+sdxl_lightning bg_stadium 285s
