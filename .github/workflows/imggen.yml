@@ -20,14 +20,15 @@ jobs:
       - name: free disk
         run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL; df -h / | tail -1
       - name: deps
-        run: pip install -q --index-url https://download.pytorch.org/whl/cpu torch && pip install -q diffusers transformers accelerate safetensors peft "rembg[cpu]"
+        run: mkdir -p out && pip install -q --index-url https://download.pytorch.org/whl/cpu torch && pip install -q diffusers transformers accelerate safetensors peft "rembg[cpu]" 2>&1 | tail -5 > out/deps_${{ matrix.shard }}.txt || true
       - name: generate
         env:
           ENGINE: ${{ matrix.engine }}
           SHARD: ${{ matrix.shard }}
         run: |
           mkdir -p out
-          python3 - <<'PY'
+          set -o pipefail
+          python3 - <<'PY' 2>&1 | tee out/run_${SHARD}.txt || echo "FAILED" >> out/run_${SHARD}.txt
           import json, os, time, torch
           from diffusers import StableDiffusionXLPipeline, StableDiffusionPipeline, EulerDiscreteScheduler, LCMScheduler
           eng = os.environ['ENGINE']; jobs = [j for j in json.load(open('prompts.json')) if j.get('shard', 0) == int(os.environ['SHARD'])]; torch.set_num_threads(os.cpu_count())
@@ -59,6 +60,7 @@ jobs:
           open(f"out/log_{os.environ['SHARD']}.txt", 'w').write('\n'.join(log))
           PY
       - uses: actions/upload-artifact@v4
+        if: always()
         with: { name: "out-${{ matrix.engine }}-${{ matrix.shard }}", path: out }
   publish:
     needs: gen
@@ -70,5 +72,5 @@ jobs:
       - run: |
           mkdir -p out && cp -r art/* out/ 2>/dev/null || true; ls out
           git init -q . && git config user.name imggen-bot && git config user.email bot@users.noreply.github.com
-          git checkout -q -b imggen-out && git add out && git commit -qm "images $GITHUB_RUN_ID"
+          git checkout -q -b imggen-out && git add out; git commit -qm "images $GITHUB_RUN_ID" --allow-empty
           git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" imggen-out
