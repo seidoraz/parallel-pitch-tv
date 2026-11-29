@@ -13,22 +13,24 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        engine: [sdxl_lightning, dreamshaper_lcm]
+        engine: [sdxl_lightning]
+        shard: [0, 1, 2, 3]
     steps:
       - uses: actions/checkout@v4
       - name: free disk
         run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL; df -h / | tail -1
       - name: deps
-        run: pip install -q --index-url https://download.pytorch.org/whl/cpu torch && pip install -q diffusers transformers accelerate safetensors peft
+        run: pip install -q --index-url https://download.pytorch.org/whl/cpu torch && pip install -q diffusers transformers accelerate safetensors peft "rembg[cpu]"
       - name: generate
         env:
           ENGINE: ${{ matrix.engine }}
+          SHARD: ${{ matrix.shard }}
         run: |
           mkdir -p out
           python3 - <<'PY'
           import json, os, time, torch
           from diffusers import StableDiffusionXLPipeline, StableDiffusionPipeline, EulerDiscreteScheduler, LCMScheduler
-          eng = os.environ['ENGINE']; jobs = json.load(open('prompts.json')); torch.set_num_threads(os.cpu_count())
+          eng = os.environ['ENGINE']; jobs = [j for j in json.load(open('prompts.json')) if j.get('shard', 0) == int(os.environ['SHARD'])]; torch.set_num_threads(os.cpu_count())
           neg = "logo, text, watermark, letters, words, blurry, deformed hands, extra fingers, lowres"
           t0 = time.time()
           if eng == 'sdxl_lightning':
@@ -45,12 +47,19 @@ jobs:
           for j in jobs:
               t = time.time(); w, h = size(j)
               img = pipe(j['prompt'], width=w, height=h, generator=torch.Generator().manual_seed(j.get('seed', 1)), **kw).images[0]
-              img.save(f"out/{eng}__{j['name']}.png"); log.append(f"{eng} {j['name']} {round(time.time()-t)}s")
+              img.save(f"out/{j['name']}.png")
+              if j.get('cut'):
+                  from rembg import remove, new_session
+                  global SESS
+                  try: SESS
+                  except NameError: SESS = new_session('isnet-general-use')
+                  remove(img, session=SESS).save(f"out/{j['name']}_cut.png")
+              log.append(f"{eng} {j['name']} {round(time.time()-t)}s")
               print(log[-1], flush=True)
-          open(f'out/log_{eng}.txt', 'w').write('\n'.join(log))
+          open(f"out/log_{os.environ['SHARD']}.txt", 'w').write('\n'.join(log))
           PY
       - uses: actions/upload-artifact@v4
-        with: { name: "out-${{ matrix.engine }}", path: out }
+        with: { name: "out-${{ matrix.engine }}-${{ matrix.shard }}", path: out }
   publish:
     needs: gen
     if: always()

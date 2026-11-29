@@ -1,6 +1,107 @@
 [
- {"name": "messi", "prompt": "2D cartoon caricature of Lionel Messi, Argentine footballer, short brown hair, beard, wearing plain white football kit, full body standing, clean bold outlines, flat cel shading, vibrant colors, modern animated series style, plain solid green background", "seed": 11},
- {"name": "ronaldo", "prompt": "2D cartoon caricature of Cristiano Ronaldo, Portuguese footballer, short dark hair with fade, strong jawline, wearing plain white football kit, full body, arms spread celebrating, clean bold outlines, flat cel shading, vibrant colors, modern animated series style, plain solid green background", "seed": 11},
- {"name": "neymar", "prompt": "2D cartoon caricature of Neymar Jr, Brazilian footballer, bleached blond hair, wearing plain yellow football kit, full body, joyful pose, clean bold outlines, flat cel shading, vibrant colors, modern animated series style, plain solid green background", "seed": 11},
- {"name": "stadium", "prompt": "night football stadium seen from pitch level, bright floodlights, packed crowd, painterly 2D animated film background art, rich cinematic lighting, empty pitch, vertical composition", "seed": 5}
+ {
+  "name": "messi_bust",
+  "prompt": "head and shoulders portrait of Lionel Messi, Argentine footballer, short brown hair, full brown beard, friendly confident smile, wearing plain all-white football shirt, 2D cartoon caricature, clean bold black outlines, flat cel shading, vibrant colors, modern adult animated series style, plain light grey studio background, plain kit without logos or text",
+  "seed": 21,
+  "w": 896,
+  "h": 1152,
+  "cut": true,
+  "shard": 0
+ },
+ {
+  "name": "messi_shock",
+  "prompt": "head and shoulders portrait of Lionel Messi, Argentine footballer, short brown hair, full brown beard, shocked surprised expression, mouth open, wearing plain all-white football shirt, 2D cartoon caricature, clean bold black outlines, flat cel shading, vibrant colors, modern adult animated series style, plain light grey studio background, plain kit without logos or text",
+  "seed": 22,
+  "w": 896,
+  "h": 1152,
+  "cut": true,
+  "shard": 1
+ },
+ {
+  "name": "messi_cheer",
+  "prompt": "full body of Lionel Messi, Argentine footballer, short brown hair, full brown beard, celebrating with both arms raised to the sky, wearing plain all-white football kit, white shorts, white socks, 2D cartoon caricature, clean bold black outlines, flat cel shading, vibrant colors, modern adult animated series style, plain light grey studio background, plain kit without logos or text",
+  "seed": 23,
+  "w": 832,
+  "h": 1216,
+  "cut": true,
+  "shard": 2
+ },
+ {
+  "name": "messi_run",
+  "prompt": "full body of Lionel Messi, Argentine footballer, short brown hair, full brown beard, dribbling a football while running, wearing plain all-white football kit, 2D cartoon caricature, clean bold black outlines, flat cel shading, vibrant colors, modern adult animated series style, plain light grey studio background, plain kit without logos or text",
+  "seed": 24,
+  "w": 832,
+  "h": 1216,
+  "cut": true,
+  "shard": 3
+ },
+ {
+  "name": "ronaldo_bust",
+  "prompt": "head and shoulders portrait of Cristiano Ronaldo, Portuguese footballer, short dark hair with faded sides, strong jawline, clean shaven, confident smirk, wearing plain all-white football shirt, 2D cartoon caricature, clean bold black outlines, flat cel shading, vibrant colors, modern adult animated series style, plain light grey studio background, plain kit without logos or text",
+  "seed": 31,
+  "w": 896,
+  "h": 1152,
+  "cut": true,
+  "shard": 0
+ },
+ {
+  "name": "ronaldo_siu",
+  "prompt": "full body of Cristiano Ronaldo, Portuguese footballer, short dark hair with faded sides, strong jawline, clean shaven, jumping celebration with arms spread wide, wearing plain all-white football kit, 2D cartoon caricature, clean bold black outlines, flat cel shading, vibrant colors, modern adult animated series style, plain light grey studio background, plain kit without logos or text",
+  "seed": 32,
+  "w": 832,
+  "h": 1216,
+  "cut": true,
+  "shard": 1
+ },
+ {
+  "name": "ronaldo_angry",
+  "prompt": "head and shoulders portrait of Cristiano Ronaldo, Portuguese footballer, short dark hair with faded sides, strong jawline, clean shaven, angry intense frown, wearing plain all-white football shirt, 2D cartoon caricature, clean bold black outlines, flat cel shading, vibrant colors, modern adult animated series style, plain light grey studio background, plain kit without logos or text",
+  "seed": 33,
+  "w": 896,
+  "h": 1152,
+  "cut": true,
+  "shard": 2
+ },
+ {
+  "name": "neymar_bust",
+  "prompt": "head and shoulders portrait of Neymar Jr, Brazilian footballer, bleached blond short hair, thin stubble, big cheeky grin, wearing plain yellow football shirt with green collar, 2D cartoon caricature, clean bold black outlines, flat cel shading, vibrant colors, modern adult animated series style, plain light grey studio background, plain kit without logos or text",
+  "seed": 41,
+  "w": 896,
+  "h": 1152,
+  "cut": true,
+  "shard": 3
+ },
+ {
+  "name": "neymar_cheer",
+  "prompt": "full body of Neymar Jr, Brazilian footballer, bleached blond short hair, thin stubble, joyful celebration running, wearing plain yellow football shirt, blue shorts, 2D cartoon caricature, clean bold black outlines, flat cel shading, vibrant colors, modern adult animated series style, plain light grey studio background, plain kit without logos or text",
+  "seed": 42,
+  "w": 832,
+  "h": 1216,
+  "cut": true,
+  "shard": 0
+ },
+ {
+  "name": "bg_stadium",
+  "prompt": "night football stadium seen from the pitch, bright floodlights, packed colorful crowd in the stands, painterly 2D animated film background art, rich cinematic lighting, highly detailed, no people, no text",
+  "seed": 51,
+  "w": 768,
+  "h": 1344,
+  "shard": 1
+ },
+ {
+  "name": "bg_dressing",
+  "prompt": "football team dressing room, wooden benches, lockers with hanging shirts, warm overhead lights, painterly 2D animated film background art, rich cinematic lighting, highly detailed, no people, no text",
+  "seed": 52,
+  "w": 768,
+  "h": 1344,
+  "shard": 2
+ },
+ {
+  "name": "bg_studio",
+  "prompt": "modern sports TV news studio at night, big glowing screens, blue neon lights, glossy desk, painterly 2D animated film background art, rich cinematic lighting, highly detailed, no people, no text",
+  "seed": 53,
+  "w": 768,
+  "h": 1344,
+  "shard": 3
+ }
 ]
