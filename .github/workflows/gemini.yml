@@ -3,6 +3,7 @@ on:
   push:
     branches: [imggen]
     paths: ['gemini_prompts.json']
+  # provider: openrouter | cloudflare
   workflow_dispatch:
 permissions:
   contents: write
@@ -20,9 +21,11 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
           CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
         run: |
           mkdir -p out
-          if [ -n "$CF_API_TOKEN" ]; then python3 tools/cf_gen.py gemini_prompts.json out > out/log.txt 2>&1 || true
+          if [ -n "$OPENROUTER_API_KEY" ] && [ "$(jq -r .provider gemini_prompts.json)" = openrouter ]; then python3 tools/or_gen.py gemini_prompts.json out > out/log.txt 2>&1 || true
+          elif [ -n "$CF_API_TOKEN" ]; then python3 tools/cf_gen.py gemini_prompts.json out > out/log.txt 2>&1 || true
           elif [ -n "$GEMINI_API_KEY" ]; then python3 tools/gemini_gen.py gemini_prompts.json out > out/log.txt 2>&1 || true
           else echo "no secrets" > out/log.txt; fi
           cat out/log.txt

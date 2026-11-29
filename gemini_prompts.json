@@ -1,27 +1,118 @@
 {
+ "provider": "openrouter",
  "style": "",
- "variants": 4,
- "run": 4,
  "items": [
   {
-   "id": "messi09",
-   "prompt": "Cartoon caricature portrait in a consistent premium animated-series style: thick clean black outlines, flat cel shading, big head on a smaller body (head about 1.4x), large expressive eyes, warm skin tones, centered head-and-shoulders bust facing camera, plain solid light grey background, plain shirt. Young Lionel Messi age 22 from 2009: longer shaggy mop-top brown hair, straight bangs falling over the forehead to the eyebrows, hair covering the tops of the ears, soft rounded boyish face, clean-shaven, shy closed-mouth smile, red and blue striped shirt."
+   "id": "ronaldo08_run",
+   "prompt": "Same character as in the reference image, same art style (bold clean outlines, flat cel shading), full body, plain flat light-grey background, plain shirt and shorts with NO logos and NO numbers, football boots. POSE: running with the ball at his feet, side view, dynamic.",
+   "refs": [
+    "refs/ronaldo08_bust.jpg"
+   ]
   },
   {
-   "id": "ronaldo08",
-   "prompt": "Cartoon caricature portrait in a consistent premium animated-series style: thick clean black outlines, flat cel shading, big head on a smaller body (head about 1.4x), large expressive eyes, warm skin tones, centered head-and-shoulders bust facing camera, plain solid light grey background, plain shirt. Young Cristiano Ronaldo age 23 from 2008: short dark gelled hair with tall messy spiked tips on top, diamond stud earrings in both ears, thin groomed eyebrows, chiseled jaw, tanned skin, confident smile, plain red shirt."
+   "id": "ronaldo08_celebrate",
+   "prompt": "Same character as in the reference image, same art style (bold clean outlines, flat cel shading), full body, plain flat light-grey background, plain shirt and shorts with NO logos and NO numbers, football boots. POSE: celebrating a goal, arms wide open, mouth open shouting, facing the camera.",
+   "refs": [
+    "refs/ronaldo08_bust.jpg"
+   ]
   },
   {
-   "id": "neymar15",
-   "prompt": "Cartoon caricature portrait in a consistent premium animated-series style: thick clean black outlines, flat cel shading, big head on a smaller body (head about 1.4x), large expressive eyes, warm skin tones, centered head-and-shoulders bust facing camera, plain solid light grey background, plain shirt. Neymar Jr age 23 from 2015: black hair shaved on the sides with spiky fringe swept forward over the forehead, thin full-face stubble beard with mustache, black stud earrings, narrow almond eyes, light tan skin, cheeky grin, red and blue striped shirt."
+   "id": "ronaldo08_kick",
+   "prompt": "Same character as in the reference image, same art style (bold clean outlines, flat cel shading), full body, plain flat light-grey background, plain shirt and shorts with NO logos and NO numbers, football boots. POSE: kicking the ball with a powerful shot, side view, dynamic.",
+   "refs": [
+    "refs/ronaldo08_bust.jpg"
+   ]
   },
   {
-   "id": "ronaldo17",
-   "prompt": "Cartoon caricature portrait in a consistent premium animated-series style: thick clean black outlines, flat cel shading, big head on a smaller body (head about 1.4x), large expressive eyes, warm skin tones, centered head-and-shoulders bust facing camera, plain solid light grey background, plain shirt. Cristiano Ronaldo age 32 from 2017: short dark hair neatly slicked back with a tight fade on the sides, long narrow face, strong square jaw, thick straight dark eyebrows, light stubble, confident serious look, plain white shirt."
+   "id": "ronaldo08_stand",
+   "prompt": "Same character as in the reference image, same art style (bold clean outlines, flat cel shading), full body, plain flat light-grey background, plain shirt and shorts with NO logos and NO numbers, football boots. POSE: standing with arms crossed, confident smile, facing the camera.",
+   "refs": [
+    "refs/ronaldo08_bust.jpg"
+   ]
   },
   {
-   "id": "neymar22",
-   "prompt": "Cartoon caricature portrait in a consistent premium animated-series style: thick clean black outlines, flat cel shading, big head on a smaller body (head about 1.4x), large expressive eyes, warm skin tones, centered head-and-shoulders bust facing camera, plain solid light grey background, plain shirt. Neymar Jr age 30 from 2022: short tight curly bleached-blond hair on top, dark skin fade on the sides, full short dark beard and mustache, neck tattoos, playful grin, plain yellow shirt."
+   "id": "ronaldo17_run",
+   "prompt": "Same character as in the reference image, same art style (bold clean outlines, flat cel shading), full body, plain flat light-grey background, plain shirt and shorts with NO logos and NO numbers, football boots. POSE: running with the ball at his feet, side view, dynamic.",
+   "refs": [
+    "refs/ronaldo17_bust.jpg"
+   ]
+  },
+  {
+   "id": "ronaldo17_celebrate",
+   "prompt": "Same character as in the reference image, same art style (bold clean outlines, flat cel shading), full body, plain flat light-grey background, plain shirt and shorts with NO logos and NO numbers, football boots. POSE: celebrating a goal, arms wide open, mouth open shouting, facing the camera.",
+   "refs": [
+    "refs/ronaldo17_bust.jpg"
+   ]
+  },
+  {
+   "id": "ronaldo17_kick",
+   "prompt": "Same character as in the reference image, same art style (bold clean outlines, flat cel shading), full body, plain flat light-grey background, plain shirt and shorts with NO logos and NO numbers, football boots. POSE: kicking the ball with a powerful shot, side view, dynamic.",
+   "refs": [
+    "refs/ronaldo17_bust.jpg"
+   ]
+  },
+  {
+   "id": "ronaldo17_stand",
+   "prompt": "Same character as in the reference image, same art style (bold clean outlines, flat cel shading), full body, plain flat light-grey background, plain shirt and shorts with NO logos and NO numbers, football boots. POSE: standing with arms crossed, confident smile, facing the camera.",
+   "refs": [
+    "refs/ronaldo17_bust.jpg"
+   ]
+  },
+  {
+   "id": "neymar15_run",
+   "prompt": "Same character as in the reference image, same art style (bold clean outlines, flat cel shading), full body, plain flat light-grey background, plain shirt and shorts with NO logos and NO numbers, football boots. POSE: running with the ball at his feet, side view, dynamic.",
+   "refs": [
+    "refs/neymar15_bust.jpg"
+   ]
+  },
+  {
+   "id": "neymar15_celebrate",
+   "prompt": "Same character as in the reference image, same art style (bold clean outlines, flat cel shading), full body, plain flat light-grey background, plain shirt and shorts with NO logos and NO numbers, football boots. POSE: celebrating a goal, arms wide open, mouth open shouting, facing the camera.",
+   "refs": [
+    "refs/neymar15_bust.jpg"
+   ]
+  },
+  {
+   "id": "neymar15_kick",
+   "prompt": "Same character as in the reference image, same art style (bold clean outlines, flat cel shading), full body, plain flat light-grey background, plain shirt and shorts with NO logos and NO numbers, football boots. POSE: kicking the ball with a powerful shot, side view, dynamic.",
+   "refs": [
+    "refs/neymar15_bust.jpg"
+   ]
+  },
+  {
+   "id": "neymar15_stand",
+   "prompt": "Same character as in the reference image, same art style (bold clean outlines, flat cel shading), full body, plain flat light-grey background, plain shirt and shorts with NO logos and NO numbers, football boots. POSE: standing with arms crossed, confident smile, facing the camera.",
+   "refs": [
+    "refs/neymar15_bust.jpg"
+   ]
+  },
+  {
+   "id": "neymar22_run",
+   "prompt": "Same character as in the reference image, same art style (bold clean outlines, flat cel shading), full body, plain flat light-grey background, plain shirt and shorts with NO logos and NO numbers, football boots. POSE: running with the ball at his feet, side view, dynamic.",
+   "refs": [
+    "refs/neymar22_bust.jpg"
+   ]
+  },
+  {
+   "id": "neymar22_celebrate",
+   "prompt": "Same character as in the reference image, same art style (bold clean outlines, flat cel shading), full body, plain flat light-grey background, plain shirt and shorts with NO logos and NO numbers, football boots. POSE: celebrating a goal, arms wide open, mouth open shouting, facing the camera.",
+   "refs": [
+    "refs/neymar22_bust.jpg"
+   ]
+  },
+  {
+   "id": "neymar22_kick",
+   "prompt": "Same character as in the reference image, same art style (bold clean outlines, flat cel shading), full body, plain flat light-grey background, plain shirt and shorts with NO logos and NO numbers, football boots. POSE: kicking the ball with a powerful shot, side view, dynamic.",
+   "refs": [
+    "refs/neymar22_bust.jpg"
+   ]
+  },
+  {
+   "id": "neymar22_stand",
+   "prompt": "Same character as in the reference image, same art style (bold clean outlines, flat cel shading), full body, plain flat light-grey background, plain shirt and shorts with NO logos and NO numbers, football boots. POSE: standing with arms crossed, confident smile, facing the camera.",
+   "refs": [
+    "refs/neymar22_bust.jpg"
+   ]
   }
  ]
 }
