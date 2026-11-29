@@ -2,35 +2,64 @@ name: imggen
 on:
   push:
     branches: [imggen]
-    paths: ['prompts.json']
+    paths: ['prompts.json', '.github/workflows/imggen.yml']
 permissions:
   contents: write
+concurrency: imggen
 jobs:
   gen:
     runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [sdxl_lightning, dreamshaper_lcm]
     steps:
       - uses: actions/checkout@v4
+      - name: free disk
+        run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL; df -h / | tail -1
+      - name: deps
+        run: pip install -q --index-url https://download.pytorch.org/whl/cpu torch && pip install -q diffusers transformers accelerate safetensors peft
       - name: generate
+        env:
+          ENGINE: ${{ matrix.engine }}
         run: |
           mkdir -p out
           python3 - <<'PY'
-          import json, urllib.parse, urllib.request, time
-          jobs = json.load(open('prompts.json'))
-          log = []
+          import json, os, time, torch
+          from diffusers import StableDiffusionXLPipeline, StableDiffusionPipeline, EulerDiscreteScheduler, LCMScheduler
+          eng = os.environ['ENGINE']; jobs = json.load(open('prompts.json')); torch.set_num_threads(os.cpu_count())
+          neg = "logo, text, watermark, letters, words, blurry, deformed hands, extra fingers, lowres"
+          t0 = time.time()
+          if eng == 'sdxl_lightning':
+              pipe = StableDiffusionXLPipeline.from_pretrained("stabilityai/stable-diffusion-xl-base-1.0", torch_dtype=torch.float32, use_safetensors=True)
+              pipe.load_lora_weights("ByteDance/SDXL-Lightning", weight_name="sdxl_lightning_4step_lora.safetensors"); pipe.fuse_lora()
+              pipe.scheduler = EulerDiscreteScheduler.from_config(pipe.scheduler.config, timestep_spacing="trailing")
+              kw = dict(num_inference_steps=4, guidance_scale=0); size = lambda j: (j.get('w', 832), j.get('h', 1216))
+          else:
+              pipe = StableDiffusionPipeline.from_pretrained("Lykon/dreamshaper-8", torch_dtype=torch.float32, safety_checker=None)
+              pipe.load_lora_weights("latent-consistency/lcm-lora-sdv1-5"); pipe.fuse_lora()
+              pipe.scheduler = LCMScheduler.from_config(pipe.scheduler.config)
+              kw = dict(num_inference_steps=6, guidance_scale=1.5, negative_prompt=neg); size = lambda j: (512, 768)
+          print('load', round(time.time() - t0)); log = []
           for j in jobs:
-              q = urllib.parse.quote(j['prompt'])
-              url = f"https://image.pollinations.ai/prompt/{q}?width={j.get('w',1024)}&height={j.get('h',1024)}&model={j.get('model','flux')}&nologo=true&seed={j.get('seed',1)}"
-              for attempt in range(4):
-                  try:
-                      req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0'})
-                      data = urllib.request.urlopen(req, timeout=180).read()
-                      open(f"out/{j['name']}.jpg", 'wb').write(data); log.append(f"{j['name']} ok {len(data)}"); break
-                  except Exception as e:
-                      log.append(f"{j['name']} err {e}"); time.sleep(20)
-              time.sleep(8)
-          open('out/log.txt','w').write('\n'.join(log)); print('\n'.join(log))
+              t = time.time(); w, h = size(j)
+              img = pipe(j['prompt'], width=w, height=h, generator=torch.Generator().manual_seed(j.get('seed', 1)), **kw).images[0]
+              img.save(f"out/{eng}__{j['name']}.png"); log.append(f"{eng} {j['name']} {round(time.time()-t)}s")
+              print(log[-1], flush=True)
+          open(f'out/log_{eng}.txt', 'w').write('\n'.join(log))
           PY
-      - name: commit
-        run: |
-          git config user.name imggen-bot && git config user.email bot@users.noreply.github.com
-          git checkout --orphan imggen-out && git rm -rq --cached . && git add -f out && git commit -qm "images $GITHUB_RUN_ID" && git push -f origin imggen-out
+      - uses: actions/upload-artifact@v4
+        with: { name: "out-${{ matrix.engine }}", path: out }
+  publish:
+    needs: gen
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { path: art, merge-multiple: true }
+      - run: |
+          mkdir -p out && cp -r art/* out/ 2>/dev/null || true; ls out
+          git init -q . && git config user.name imggen-bot && git config user.email bot@users.noreply.github.com
+          git checkout -q -b imggen-out && git add out && git commit -qm "images $GITHUB_RUN_ID"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" imggen-out
