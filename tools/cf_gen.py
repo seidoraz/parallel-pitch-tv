@@ -5,7 +5,8 @@ model = cfg.get('cf_model', '@cf/black-forest-labs/flux-1-schnell'); style = cfg
 url = f'https://api.cloudflare.com/client/v4/accounts/{acc}/ai/run/{model}'
 for it in cfg['items']:
     for v in range(cfg.get('variants', 2)):
-        body = {'prompt': (it['prompt'] + ' ' + style)[:2000], 'steps': 8, 'seed': 1000 + v * 77}
+        body = {'prompt': (it['prompt'] + ' ' + style)[:2000], 'steps': 8}
+        if v: body['prompt'] = body['prompt'].replace('front three-quarter view', 'slight side angle view')
         req = urllib.request.Request(url, json.dumps(body).encode(), {'Content-Type': 'application/json', 'Authorization': 'Bearer ' + tok})
         try:
             r = json.load(urllib.request.urlopen(req, timeout=120))
