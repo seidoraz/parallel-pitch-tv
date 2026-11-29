@@ -1,20 +1,32 @@
-messi09 0 ok
-messi09 1 ok
-messi09 2 ok
-messi09 3 ok
-ronaldo08 0 ok
-ronaldo08 1 ok
-ronaldo08 2 ok
-ronaldo08 3 ok
-neymar15 0 ok
-neymar15 1 ok
-neymar15 2 ok
-neymar15 3 ok
-ronaldo17 0 ok
-ronaldo17 1 ok
-ronaldo17 2 ok
-ronaldo17 3 ok
-neymar22 0 ok
-neymar22 1 ok
-neymar22 2 ok
-neymar22 3 ok
+ronaldo08_run 0 HTTP 429 b'{"errors":[{"message":"AiError: AiError: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare\'s Workers Paid plan if you would like to continue usage. (727c6c46-c901-4a77-9707-8593b79264ea)","code":4006}],"success":false,"result":{},"messages":[]}'
+ronaldo08_run 1 HTTP 429 b'{"errors":[{"message":"AiError: AiError: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare\'s Workers Paid plan if you would like to continue usage. (9d8f10af-cc84-4a74-97aa-17f97fb5b8d1)","code":4006}],"success":false,"result":{},"messages":[]}'
+ronaldo08_celebrate 0 HTTP 429 b'{"errors":[{"message":"AiError: AiError: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare\'s Workers Paid plan if you would like to continue usage. (9d40cb4c-8197-4a1b-b5ab-b11b9f843631)","code":4006}],"success":false,"result":{},"messages":[]}'
+ronaldo08_celebrate 1 HTTP 429 b'{"errors":[{"message":"AiError: AiError: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare\'s Workers Paid plan if you would like to continue usage. (8e5a6b42-57d8-411b-9e7e-458c00bfdf83)","code":4006}],"success":false,"result":{},"messages":[]}'
+ronaldo08_kick 0 HTTP 429 b'{"errors":[{"message":"AiError: AiError: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare\'s Workers Paid plan if you would like to continue usage. (efad1fa2-330d-430e-8a43-25cb7d74d9d3)","code":4006}],"success":false,"result":{},"messages":[]}'
+ronaldo08_kick 1 HTTP 429 b'{"errors":[{"message":"AiError: AiError: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare\'s Workers Paid plan if you would like to continue usage. (3ad92727-db36-41dd-a9e9-83d0a9ea9dce)","code":4006}],"success":false,"result":{},"messages":[]}'
+ronaldo08_stand 0 HTTP 429 b'{"errors":[{"message":"AiError: AiError: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare\'s Workers Paid plan if you would like to continue usage. (29179764-0945-4646-9935-2cea36c7298d)","code":4006}],"success":false,"result":{},"messages":[]}'
+ronaldo08_stand 1 HTTP 429 b'{"errors":[{"message":"AiError: AiError: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare\'s Workers Paid plan if you would like to continue usage. (087c6b4f-3adf-4bd4-a10b-4279433de841)","code":4006}],"success":false,"result":{},"messages":[]}'
+ronaldo17_run 0 HTTP 429 b'{"errors":[{"message":"AiError: AiError: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare\'s Workers Paid plan if you would like to continue usage. (b34f0272-abfa-434b-b926-7869c3db008e)","code":4006}],"success":false,"result":{},"messages":[]}'
+ronaldo17_run 1 HTTP 429 b'{"errors":[{"message":"AiError: AiError: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare\'s Workers Paid plan if you would like to continue usage. (0272f741-5b12-4f5c-a10e-5e05f6987371)","code":4006}],"success":false,"result":{},"messages":[]}'
+ronaldo17_celebrate 0 HTTP 429 b'{"errors":[{"message":"AiError: AiError: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare\'s Workers Paid plan if you would like to continue usage. (e06c0a93-d67c-43fb-b40a-6e711a067731)","code":4006}],"success":false,"result":{},"messages":[]}'
+ronaldo17_celebrate 1 HTTP 429 b'{"errors":[{"message":"AiError: AiError: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare\'s Workers Paid plan if you would like to continue usage. (78d374a1-5ccd-426b-82bd-369726fbd1cf)","code":4006}],"success":false,"result":{},"messages":[]}'
+ronaldo17_kick 0 HTTP 429 b'{"errors":[{"message":"AiError: AiError: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare\'s Workers Paid plan if you would like to continue usage. (81f02819-9ffb-4ffa-9276-39a479dfb89e)","code":4006}],"success":false,"result":{},"messages":[]}'
+ronaldo17_kick 1 HTTP 429 b'{"errors":[{"message":"AiError: AiError: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare\'s Workers Paid plan if you would like to continue usage. (8c7efeea-02e4-4f85-a6e6-eb9c18a85258)","code":4006}],"success":false,"result":{},"messages":[]}'
+ronaldo17_stand 0 HTTP 429 b'{"errors":[{"message":"AiError: AiError: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare\'s Workers Paid plan if you would like to continue usage. (92950091-0aa6-4424-9212-59c0ecc5166d)","code":4006}],"success":false,"result":{},"messages":[]}'
+ronaldo17_stand 1 HTTP 429 b'{"errors":[{"message":"AiError: AiError: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare\'s Workers Paid plan if you would like to continue usage. (c1470801-f14f-46e4-82f9-a00d97777d6f)","code":4006}],"success":false,"result":{},"messages":[]}'
+neymar15_run 0 HTTP 429 b'{"errors":[{"message":"AiError: AiError: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare\'s Workers Paid plan if you would like to continue usage. (4d0c77c3-2b7f-42ed-a054-61996544d2e8)","code":4006}],"success":false,"result":{},"messages":[]}'
+neymar15_run 1 HTTP 429 b'{"errors":[{"message":"AiError: AiError: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare\'s Workers Paid plan if you would like to continue usage. (0acd027e-1a47-4cf6-8227-d049e37ddab1)","code":4006}],"success":false,"result":{},"messages":[]}'
+neymar15_celebrate 0 HTTP 429 b'{"errors":[{"message":"AiError: AiError: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare\'s Workers Paid plan if you would like to continue usage. (dbab531c-c4f3-466f-b6d4-f2e1b0e90638)","code":4006}],"success":false,"result":{},"messages":[]}'
+neymar15_celebrate 1 HTTP 429 b'{"errors":[{"message":"AiError: AiError: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare\'s Workers Paid plan if you would like to continue usage. (c6149920-11d9-4b4c-b4ef-df93f6188389)","code":4006}],"success":false,"result":{},"messages":[]}'
+neymar15_kick 0 HTTP 429 b'{"errors":[{"message":"AiError: AiError: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare\'s Workers Paid plan if you would like to continue usage. (5701b9af-3b7d-4417-9543-1214dad43499)","code":4006}],"success":false,"result":{},"messages":[]}'
+neymar15_kick 1 HTTP 429 b'{"errors":[{"message":"AiError: AiError: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare\'s Workers Paid plan if you would like to continue usage. (652ef91f-566d-44a2-ac1a-f143777a4463)","code":4006}],"success":false,"result":{},"messages":[]}'
+neymar15_stand 0 HTTP 429 b'{"errors":[{"message":"AiError: AiError: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare\'s Workers Paid plan if you would like to continue usage. (25738e63-3516-43c5-a230-b04e6481aef5)","code":4006}],"success":false,"result":{},"messages":[]}'
+neymar15_stand 1 HTTP 429 b'{"errors":[{"message":"AiError: AiError: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare\'s Workers Paid plan if you would like to continue usage. (d78e9cf8-f2cb-424d-8a27-98ff8e181c00)","code":4006}],"success":false,"result":{},"messages":[]}'
+neymar22_run 0 HTTP 429 b'{"errors":[{"message":"AiError: AiError: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare\'s Workers Paid plan if you would like to continue usage. (80d1ac5d-da79-43ce-9f48-61adf01d876c)","code":4006}],"success":false,"result":{},"messages":[]}'
+neymar22_run 1 HTTP 429 b'{"errors":[{"message":"AiError: AiError: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare\'s Workers Paid plan if you would like to continue usage. (0347ea08-4d86-4e75-af16-d95bac3490fb)","code":4006}],"success":false,"result":{},"messages":[]}'
+neymar22_celebrate 0 HTTP 429 b'{"errors":[{"message":"AiError: AiError: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare\'s Workers Paid plan if you would like to continue usage. (b8e282e5-135c-4982-a6f3-fdcb6a39653a)","code":4006}],"success":false,"result":{},"messages":[]}'
+neymar22_celebrate 1 HTTP 429 b'{"errors":[{"message":"AiError: AiError: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare\'s Workers Paid plan if you would like to continue usage. (8a40d384-2cbd-4b0e-a79d-c318f620b8b5)","code":4006}],"success":false,"result":{},"messages":[]}'
+neymar22_kick 0 HTTP 429 b'{"errors":[{"message":"AiError: AiError: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare\'s Workers Paid plan if you would like to continue usage. (d94a7d5c-9849-4e69-91b6-bfdf1cd700e8)","code":4006}],"success":false,"result":{},"messages":[]}'
+neymar22_kick 1 HTTP 429 b'{"errors":[{"message":"AiError: AiError: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare\'s Workers Paid plan if you would like to continue usage. (d9041e6b-c27a-41f0-9d2e-7f5c5fc6c6cc)","code":4006}],"success":false,"result":{},"messages":[]}'
+neymar22_stand 0 HTTP 429 b'{"errors":[{"message":"AiError: AiError: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare\'s Workers Paid plan if you would like to continue usage. (c7cbb6f9-a53f-4671-bc6f-5e0d5027c9dd)","code":4006}],"success":false,"result":{},"messages":[]}'
+neymar22_stand 1 HTTP 429 b'{"errors":[{"message":"AiError: AiError: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare\'s Workers Paid plan if you would like to continue usage. (5d60bee5-9ae0-4860-8373-a2023b9bd4ca)","code":4006}],"success":false,"result":{},"messages":[]}'
