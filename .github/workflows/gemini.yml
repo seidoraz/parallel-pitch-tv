@@ -18,9 +18,13 @@ jobs:
       - name: generate
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
         run: |
           mkdir -p out
-          if [ -z "$GEMINI_API_KEY" ]; then echo "no secret GEMINI_API_KEY" > out/log.txt; else python3 tools/gemini_gen.py gemini_prompts.json out > out/log.txt 2>&1 || true; fi
+          if [ -n "$CF_API_TOKEN" ]; then python3 tools/cf_gen.py gemini_prompts.json out > out/log.txt 2>&1 || true
+          elif [ -n "$GEMINI_API_KEY" ]; then python3 tools/gemini_gen.py gemini_prompts.json out > out/log.txt 2>&1 || true
+          else echo "no secrets" > out/log.txt; fi
           cat out/log.txt
       - name: publish
         run: |
