@@ -1,32 +1,31 @@
 {
- "model": "gemini-2.5-flash-image",
- "style": "Premium 2D cartoon caricature for an animated football YouTube channel. Bold clean ink outlines, flat cel shading with one shadow tone, slightly exaggerated head (1.3x), friendly expressive face, instantly recognizable likeness. Head and upper torso, front three-quarter view, plain flat light-grey background, no text, no logos, no watermark.",
+ "style": "",
+ "variants": 3,
+ "run": 3,
  "items": [
   {
    "id": "messi09",
-   "prompt": "Lionel Messi in 2009 at age 22: shaggy medium-length brown mop haircut with a ragged fringe, clean-shaven boyish face, shy smile, wearing a red-and-blue vertical striped football shirt with number 10."
+   "prompt": "Cartoon caricature portrait in a consistent premium animated-series style: thick clean black outlines, flat cel shading, big head on a smaller body (head about 1.4x), large expressive eyes, warm skin tones, centered head-and-shoulders bust facing camera, plain solid light grey background. The football shirt is completely plain with no badge, no crest, no sponsor and no brand mark, only the number. Young Lionel Messi age 22: shaggy brown mop of hair with messy fringe over the forehead, clean-shaven boyish round face, shy closed-mouth smile, wearing a plain red and blue vertical striped shirt with number 10."
   },
   {
    "id": "ronaldo08",
-   "prompt": "Cristiano Ronaldo in 2008 at age 23: short dark hair gelled into spikes, tanned skin, sharp jawline, thick dark eyebrows, confident look, small diamond stud earrings, wearing a plain red football shirt with white V-neck collar and number 7."
+   "prompt": "Cartoon caricature portrait in a consistent premium animated-series style: thick clean black outlines, flat cel shading, big head on a smaller body (head about 1.4x), large expressive eyes, warm skin tones, centered head-and-shoulders bust facing camera, plain solid light grey background. The football shirt is completely plain with no badge, no crest, no sponsor and no brand mark, only the number. Young Cristiano Ronaldo age 23: short black hair gelled up into spikes, tanned skin, sharp jawline, thick dark eyebrows, confident smirk, small stud earrings, wearing a plain red shirt with white V-neck collar and number 7."
   },
   {
    "id": "neymar15",
-   "prompt": "Neymar Jr in 2015 at age 23: short dark spiky hair with shaved faded sides, thin moustache and small goatee, cheeky smirk, wearing a red-and-blue vertical striped football shirt with number 11."
+   "prompt": "Cartoon caricature portrait in a consistent premium animated-series style: thick clean black outlines, flat cel shading, big head on a smaller body (head about 1.4x), large expressive eyes, warm skin tones, centered head-and-shoulders bust facing camera, plain solid light grey background. The football shirt is completely plain with no badge, no crest, no sponsor and no brand mark, only the number. Neymar Jr age 23: short black hair styled up into a messy spiky quiff with shaved sides, clean-shaven face with only a tiny chin goatee, slim face, cheeky grin, wearing a plain red and blue vertical striped shirt with number 11."
   },
   {
    "id": "messi22",
-   "prompt": "Lionel Messi in 2022 at age 35: short swept-up brown hair, full reddish-brown beard, warm smile with crinkled eyes, wearing a white and sky-blue vertical striped football shirt with black collar and number 10."
+   "prompt": "Cartoon caricature portrait in a consistent premium animated-series style: thick clean black outlines, flat cel shading, big head on a smaller body (head about 1.4x), large expressive eyes, warm skin tones, centered head-and-shoulders bust facing camera, plain solid light grey background. The football shirt is completely plain with no badge, no crest, no sponsor and no brand mark, only the number. Lionel Messi age 35: short brown hair swept up, full reddish-brown beard, warm smile with crinkled eyes, wearing a plain white and sky-blue vertical striped shirt with black collar and number 10."
   },
   {
    "id": "ronaldo17",
-   "prompt": "Cristiano Ronaldo in 2017 at age 32: neat short pompadour with skin fade, tanned skin, chiseled square jaw, light stubble, intense look, wearing an all-white football shirt with number 7."
+   "prompt": "Cartoon caricature portrait in a consistent premium animated-series style: thick clean black outlines, flat cel shading, big head on a smaller body (head about 1.4x), large expressive eyes, warm skin tones, centered head-and-shoulders bust facing camera, plain solid light grey background. The football shirt is completely plain with no badge, no crest, no sponsor and no brand mark, only the number. Cristiano Ronaldo age 32: neat short black pompadour with skin fade, tanned skin, chiseled square jaw, light stubble, intense confident look, wearing a plain all-white shirt with number 7."
   },
   {
    "id": "neymar22",
-   "prompt": "Neymar Jr in 2022 at age 30: short bleached-blonde curly hair with dark roots and faded sides, trimmed dark beard, neck tattoos, playful grin, wearing a bright yellow football shirt with green collar and number 10."
+   "prompt": "Cartoon caricature portrait in a consistent premium animated-series style: thick clean black outlines, flat cel shading, big head on a smaller body (head about 1.4x), large expressive eyes, warm skin tones, centered head-and-shoulders bust facing camera, plain solid light grey background. The football shirt is completely plain with no badge, no crest, no sponsor and no brand mark, only the number. Neymar Jr age 30: short bleached blonde curly hair with dark faded sides, trimmed dark beard, neck tattoos, playful grin, wearing a plain bright yellow shirt with green collar and number 10."
   }
- ],
- "variants": 2,
- "run": 2
+ ]
 }
