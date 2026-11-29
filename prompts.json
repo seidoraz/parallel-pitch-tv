@@ -1,0 +1,6 @@
+[
+ {"name": "messi_toon", "prompt": "high quality 2D cartoon caricature of Lionel Messi, footballer, wearing plain white football kit with number 10, full body, confident pose, bold clean outlines, cel shading, vibrant colors, Pixar-meets-comic style, plain flat green background, no text, no logos", "w": 768, "h": 1024, "seed": 7},
+ {"name": "ronaldo_toon", "prompt": "high quality 2D cartoon caricature of Cristiano Ronaldo, footballer, wearing plain white football kit number 7, full body, arms spread celebration, bold clean outlines, cel shading, vibrant colors, Pixar-meets-comic style, plain flat green background, no text, no logos", "w": 768, "h": 1024, "seed": 7},
+ {"name": "messi_comic", "prompt": "1960s Jack Kirby comic book panel, Lionel Messi caricature in plain white football kit number 10 shocked expression, halftone dots, bold black ink, dramatic stadium floodlights, no text, no logos", "w": 768, "h": 1024, "seed": 3},
+ {"name": "stadium_bg", "prompt": "night football stadium from pitch level, floodlights, packed crowd, cinematic illustrated background, painterly 2D animation background art, rich lighting, vertical composition, no people in foreground, no text, no logos", "w": 768, "h": 1344, "seed": 5}
+]

@@ -1,0 +1,36 @@
+name: imggen
+on:
+  push:
+    branches: [imggen]
+    paths: ['prompts.json']
+permissions:
+  contents: write
+jobs:
+  gen:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: generate
+        run: |
+          mkdir -p out
+          python3 - <<'PY'
+          import json, urllib.parse, urllib.request, time
+          jobs = json.load(open('prompts.json'))
+          log = []
+          for j in jobs:
+              q = urllib.parse.quote(j['prompt'])
+              url = f"https://image.pollinations.ai/prompt/{q}?width={j.get('w',1024)}&height={j.get('h',1024)}&model={j.get('model','flux')}&nologo=true&seed={j.get('seed',1)}"
+              for attempt in range(4):
+                  try:
+                      req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0'})
+                      data = urllib.request.urlopen(req, timeout=180).read()
+                      open(f"out/{j['name']}.jpg", 'wb').write(data); log.append(f"{j['name']} ok {len(data)}"); break
+                  except Exception as e:
+                      log.append(f"{j['name']} err {e}"); time.sleep(20)
+              time.sleep(8)
+          open('out/log.txt','w').write('\n'.join(log)); print('\n'.join(log))
+          PY
+      - name: commit
+        run: |
+          git config user.name imggen-bot && git config user.email bot@users.noreply.github.com
+          git checkout --orphan imggen-out && git rm -rq --cached . && git add -f out && git commit -qm "images $GITHUB_RUN_ID" && git push -f origin imggen-out
