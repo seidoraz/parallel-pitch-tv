@@ -5,9 +5,12 @@ on:
     paths: ['prompts.json', '.github/workflows/imggen.yml']
 permissions:
   contents: write
-concurrency: imggen
+concurrency:
+  group: imggen
+  cancel-in-progress: true
 jobs:
   gen:
+    if: false
     runs-on: ubuntu-latest
     timeout-minutes: 120
     strategy:
@@ -64,7 +67,7 @@ jobs:
         with: { name: "out-${{ matrix.engine }}-${{ matrix.shard }}", path: out }
   publish:
     needs: gen
-    if: always()
+    if: false
     runs-on: ubuntu-latest
     steps:
       - uses: actions/download-artifact@v4
