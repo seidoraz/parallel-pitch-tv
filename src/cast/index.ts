@@ -1,0 +1,117 @@
+import type {Kit, Look} from '../engine/character/types';
+
+/** Skin tones */
+export const SKIN = {
+	pale: '#f6d6bd',
+	light: '#f1c9a5',
+	fair: '#e9b48f',
+	tan: '#d39b72',
+	medium: '#b97a50',
+	brown: '#8d5a3b',
+	dark: '#5e3a26',
+};
+
+const H = {black: '#1c1512', dark: '#2e1f16', brown: '#4a2d1c', light: '#8a5a32', blond: '#d9b25f', ginger: '#b5542a', grey: '#9a9a9a', white: '#e8e8e8'};
+
+/**
+ * Caricature looks. Likeness comes from hair, beard, skin, jaw and height —
+ * plus the name tag. Add new players here; keep keys lowercase.
+ */
+export const CAST: Record<string, Look> = {
+	messi: {name: 'MESSI', skin: SKIN.fair, hair: 'short', hairColor: H.brown, beard: 'full', jaw: 0.35, height: 0.9, build: 0.95},
+	ronaldo: {name: 'RONALDO', skin: SKIN.tan, hair: 'quiff', hairColor: H.black, beard: 'none', jaw: 0.75, height: 1.06, build: 1.08, brow: 1.1},
+	neymar: {name: 'NEYMAR', skin: SKIN.tan, hair: 'mohawk', hairColor: H.blond, beard: 'stubble', beardColor: H.dark, jaw: 0.3, height: 0.98},
+	mbappe: {name: 'MBAPPÉ', skin: SKIN.brown, hair: 'bald', hairColor: H.black, beard: 'none', jaw: 0.4, height: 1.0},
+	haaland: {name: 'HAALAND', skin: SKIN.pale, hair: 'bun', hairColor: H.blond, beard: 'none', jaw: 0.8, height: 1.12, build: 1.12},
+	yamal: {name: 'YAMAL', skin: SKIN.medium, hair: 'curly', hairColor: H.black, beard: 'none', jaw: 0.2, height: 0.96},
+	xavi: {name: 'XAVI', skin: SKIN.fair, hair: 'short', hairColor: H.dark, beard: 'stubble', jaw: 0.4, height: 0.9},
+	iniesta: {name: 'INIESTA', skin: SKIN.light, hair: 'buzz', hairColor: H.dark, beard: 'none', jaw: 0.3, height: 0.92},
+	pique: {name: 'PIQUÉ', skin: SKIN.light, hair: 'slick', hairColor: H.brown, beard: 'short', jaw: 0.6, height: 1.1},
+	ramos: {name: 'RAMOS', skin: SKIN.tan, hair: 'slick', hairColor: H.black, beard: 'short', jaw: 0.7, height: 1.02, build: 1.08},
+	henry: {name: 'HENRY', skin: SKIN.brown, hair: 'bald', hairColor: H.black, beard: 'stubble', jaw: 0.5, height: 1.06},
+	zidane: {name: 'ZIDANE', skin: SKIN.fair, hair: 'bald', hairColor: H.dark, beard: 'stubble', jaw: 0.6, height: 1.02},
+	ibra: {name: 'ZLATAN', skin: SKIN.fair, hair: 'bun', hairColor: H.dark, beard: 'short', jaw: 0.75, height: 1.14, build: 1.08},
+	salah: {name: 'SALAH', skin: SKIN.medium, hair: 'afro', hairColor: H.black, beard: 'full', jaw: 0.4, height: 0.95},
+	modric: {name: 'MODRIĆ', skin: SKIN.light, hair: 'long', hairColor: H.light, beard: 'none', jaw: 0.25, height: 0.9},
+	benzema: {name: 'BENZEMA', skin: SKIN.tan, hair: 'buzz', hairColor: H.black, beard: 'full', jaw: 0.6, height: 1.02},
+	debruyne: {name: 'DE BRUYNE', skin: SKIN.pale, hair: 'short', hairColor: H.ginger, beard: 'stubble', jaw: 0.45, height: 1.0},
+	kane: {name: 'KANE', skin: SKIN.light, hair: 'short', hairColor: H.light, beard: 'stubble', jaw: 0.55, height: 1.04},
+	bellingham: {name: 'BELLINGHAM', skin: SKIN.brown, hair: 'buzz', hairColor: H.black, beard: 'none', jaw: 0.45, height: 1.04},
+	vini: {name: 'VINI JR', skin: SKIN.dark, hair: 'curly', hairColor: H.black, beard: 'none', jaw: 0.3, height: 0.98},
+	lewandowski: {name: 'LEWANDOWSKI', skin: SKIN.light, hair: 'slick', hairColor: H.brown, beard: 'none', jaw: 0.6, height: 1.04},
+	maradona: {name: 'MARADONA', skin: SKIN.tan, hair: 'curly', hairColor: H.black, beard: 'none', jaw: 0.5, height: 0.86, build: 1.02},
+	dibu: {name: 'DIBU', skin: SKIN.fair, hair: 'messy', hairColor: H.dark, beard: 'short', jaw: 0.55, height: 1.08},
+	// coaches / others
+	pep: {name: 'PEP', skin: SKIN.fair, hair: 'bald', hairColor: H.grey, beard: 'stubble', beardColor: H.grey, jaw: 0.4, height: 1.0},
+	fergie: {name: 'SIR ALEX', skin: SKIN.light, hair: 'buzz', hairColor: H.white, beard: 'none', jaw: 0.6, height: 0.98},
+	mourinho: {name: 'MOURINHO', skin: SKIN.fair, hair: 'slick', hairColor: H.grey, beard: 'stubble', beardColor: H.grey, jaw: 0.55, height: 1.0},
+	ref: {name: 'REF', skin: SKIN.light, hair: 'bald', hairColor: H.dark, beard: 'none', jaw: 0.5, height: 1.0},
+	fan: {name: 'FAN', skin: SKIN.fair, hair: 'messy', hairColor: H.brown, beard: 'stubble', jaw: 0.4},
+	reporter: {name: 'REPORTER', skin: SKIN.light, hair: 'long', hairColor: H.blond, beard: 'none', jaw: 0.2},
+};
+
+/** No crests or sponsor logos — colours and patterns only. */
+export const KITS: Record<string, Kit> = {
+	spain: {shirt: '#c60b1e', shorts: '#1b2a6b', socks: '#1b2a6b', trim: '#ffc400', numberColor: '#ffc400'},
+	argentina: {shirt: '#8fd0ff', shirt2: '#ffffff', pattern: 'stripes', shorts: '#111111', socks: '#ffffff', trim: '#ffffff', numberColor: '#111111'},
+	portugal: {shirt: '#b0102a', shorts: '#0f5132', socks: '#b0102a', trim: '#0f5132', numberColor: '#ffd23f'},
+	brazil: {shirt: '#ffd23f', shorts: '#1f4fd1', socks: '#ffffff', trim: '#1a9b4b', numberColor: '#1a9b4b'},
+	france: {shirt: '#1b2a6b', shorts: '#ffffff', socks: '#c60b1e', trim: '#ffffff', numberColor: '#ffffff'},
+	england: {shirt: '#ffffff', shorts: '#1b2a6b', socks: '#ffffff', trim: '#1b2a6b', numberColor: '#1b2a6b'},
+	croatia: {shirt: '#ffffff', shirt2: '#d7192e', pattern: 'halves', shorts: '#ffffff', socks: '#1b2a6b', trim: '#d7192e', numberColor: '#1b2a6b'},
+	barca: {shirt: '#a50044', shirt2: '#004d98', pattern: 'stripes', shorts: '#004d98', socks: '#a50044', trim: '#edbb00', numberColor: '#edbb00'},
+	real: {shirt: '#ffffff', shorts: '#ffffff', socks: '#ffffff', trim: '#d4af37', numberColor: '#1b2a6b'},
+	city: {shirt: '#6cabdd', shorts: '#ffffff', socks: '#6cabdd', trim: '#1c2c5b', numberColor: '#ffffff'},
+	united: {shirt: '#da291c', shorts: '#ffffff', socks: '#111111', trim: '#ffe500', numberColor: '#ffffff'},
+	arsenal: {shirt: '#ef0107', shirt2: '#ffffff', pattern: 'sleeves', shorts: '#ffffff', socks: '#ef0107', trim: '#ffffff', numberColor: '#ffffff'},
+	psg: {shirt: '#0b1f4b', shirt2: '#da291c', pattern: 'center', shorts: '#0b1f4b', socks: '#0b1f4b', trim: '#da291c', numberColor: '#ffffff'},
+	liverpool: {shirt: '#c8102e', shorts: '#c8102e', socks: '#c8102e', trim: '#f6eb61', numberColor: '#ffffff'},
+	chelsea: {shirt: '#034694', shorts: '#034694', socks: '#ffffff', trim: '#ffffff', numberColor: '#ffffff'},
+	bayern: {shirt: '#dc052d', shorts: '#dc052d', socks: '#dc052d', trim: '#ffffff', numberColor: '#ffffff'},
+	juventus: {shirt: '#ffffff', shirt2: '#111111', pattern: 'stripes', shorts: '#111111', socks: '#111111', trim: '#111111', numberColor: '#111111'},
+	milan: {shirt: '#fb090b', shirt2: '#111111', pattern: 'stripes', shorts: '#ffffff', socks: '#111111', trim: '#111111', numberColor: '#ffffff'},
+	inter: {shirt: '#0068a8', shirt2: '#111111', pattern: 'stripes', shorts: '#111111', socks: '#111111', trim: '#111111', numberColor: '#ffffff'},
+	napoli: {shirt: '#12a0d7', shorts: '#ffffff', socks: '#12a0d7', trim: '#ffffff', numberColor: '#ffffff'},
+	miami: {shirt: '#f7b5cd', shorts: '#231f20', socks: '#f7b5cd', trim: '#231f20', numberColor: '#231f20'},
+	nassr: {shirt: '#ffde00', shorts: '#1f3a93', socks: '#ffde00', trim: '#1f3a93', numberColor: '#1f3a93'},
+	gk: {shirt: '#1fbf5a', shorts: '#111111', socks: '#1fbf5a', trim: '#111111', gloves: '#ffffff', numberColor: '#111111'},
+	gkArg: {shirt: '#7a2cbf', shorts: '#111111', socks: '#7a2cbf', trim: '#ffd23f', gloves: '#ffffff', numberColor: '#ffd23f'},
+	ref: {shirt: '#111111', shorts: '#111111', socks: '#111111', trim: '#ffd23f', numberColor: '#ffd23f'},
+	suit: {shirt: '#1c2230', shirt2: '#f4f4f4', shorts: '#1c2230', socks: '#1c2230', trim: '#9b1c1c', style: 'suit'},
+	suitGrey: {shirt: '#4b5260', shirt2: '#f4f4f4', shorts: '#4b5260', socks: '#4b5260', trim: '#1c2230', style: 'suit'},
+	tracksuit: {shirt: '#1b2a6b', shorts: '#1b2a6b', socks: '#1b2a6b', trim: '#ffffff', style: 'tracksuit'},
+	hoodie: {shirt: '#3d3d46', shorts: '#2a2a30', socks: '#2a2a30', style: 'hoodie'},
+	// ---- era / club kits for the December plan (colours only) ----
+	barca2009: {shirt: '#a50044', shirt2: '#004d98', pattern: 'stripes', shorts: '#004d98', socks: '#004d98', trim: '#edbb00', numberColor: '#edbb00'},
+	barca2021: {shirt: '#a50044', shirt2: '#004d98', pattern: 'stripes', shorts: '#004d98', socks: '#a50044', trim: '#edbb00', numberColor: '#edbb00'},
+	united2003: {shirt: '#d8121b', shorts: '#ffffff', socks: '#111111', trim: '#ffffff', numberColor: '#ffffff'},
+	arsenal2000: {shirt: '#e3050c', shirt2: '#ffffff', pattern: 'sleeves', shorts: '#ffffff', socks: '#ffffff', trim: '#ffffff', numberColor: '#ffffff'},
+	chelsea2005: {shirt: '#0a4595', shorts: '#0a4595', socks: '#ffffff', trim: '#ffffff', numberColor: '#ffffff'},
+	liverpool2017: {shirt: '#c8102e', shorts: '#c8102e', socks: '#c8102e', trim: '#ffffff', numberColor: '#ffffff'},
+	dortmund: {shirt: '#fde100', shorts: '#111111', socks: '#fde100', trim: '#111111', numberColor: '#111111'},
+	blackburn: {shirt: '#1d5ba4', shirt2: '#ffffff', pattern: 'halves', shorts: '#ffffff', socks: '#1d5ba4', trim: '#ffffff', numberColor: '#1d5ba4'},
+	sporting2003: {shirt: '#ffffff', shirt2: '#00824a', pattern: 'hoops', shorts: '#111111', socks: '#00824a', trim: '#00824a', numberColor: '#00824a'},
+	psg2003: {shirt: '#1b2a4e', shirt2: '#da291c', pattern: 'center', shorts: '#1b2a4e', socks: '#1b2a4e', trim: '#da291c', numberColor: '#ffffff'},
+	monaco2017: {shirt: '#e2001a', shirt2: '#ffffff', pattern: 'halves', shorts: '#ffffff', socks: '#e2001a', trim: '#ffffff', numberColor: '#ffffff'},
+	real2022: {shirt: '#ffffff', shorts: '#ffffff', socks: '#ffffff', trim: '#1b2a6b', numberColor: '#1b2a6b'},
+	brazil1998: {shirt: '#ffde00', shorts: '#1f4fd1', socks: '#ffffff', trim: '#1a9b4b', numberColor: '#1a9b4b'},
+	france1998: {shirt: '#1f3a8a', shorts: '#ffffff', socks: '#d71920', trim: '#ffffff', numberColor: '#ffffff'},
+	france2022: {shirt: '#1b2a6b', shorts: '#1b2a6b', socks: '#1b2a6b', trim: '#c8a24a', numberColor: '#ffffff'},
+	argentina2022: {shirt: '#8fd0ff', shirt2: '#ffffff', pattern: 'stripes', shorts: '#111111', socks: '#111111', trim: '#c8a24a', numberColor: '#111111'},
+	netherlands: {shirt: '#ff7a00', shorts: '#ff7a00', socks: '#ff7a00', trim: '#111111', numberColor: '#111111'},
+	spain2010: {shirt: '#1b1f3b', shorts: '#1b1f3b', socks: '#1b1f3b', trim: '#f1bf00', numberColor: '#f1bf00'},
+	poland: {shirt: '#ffffff', shorts: '#d4213d', socks: '#ffffff', trim: '#d4213d', numberColor: '#d4213d'},
+	gkGreen: {shirt: '#1fbf5a', shorts: '#111111', socks: '#1fbf5a', trim: '#111111', gloves: '#f2f2f2', numberColor: '#111111', longSleeves: true},
+	gkYellow: {shirt: '#f5e12a', shorts: '#111111', socks: '#f5e12a', trim: '#111111', gloves: '#2a2a2a', numberColor: '#111111', longSleeves: true},
+	gkGrey: {shirt: '#7c8189', shorts: '#2a2d33', socks: '#7c8189', trim: '#2a2d33', gloves: '#f2f2f2', numberColor: '#ffffff', longSleeves: true},
+	gkBlack: {shirt: '#1d1f24', shorts: '#1d1f24', socks: '#1d1f24', trim: '#7fe05a', gloves: '#7fe05a', numberColor: '#7fe05a', longSleeves: true},
+	gkPurple: {shirt: '#6d2fbf', shorts: '#111111', socks: '#6d2fbf', trim: '#ffd23f', gloves: '#ffffff', numberColor: '#ffd23f', longSleeves: true},
+	// ---- coach / staff outfits ----
+	coatBlack: {shirt: '#1f2229', shirt2: '#3a3f4a', shorts: '#1f2229', socks: '#1f2229', style: 'coat'},
+	coatGrey: {shirt: '#5a5f68', shirt2: '#22252c', shorts: '#2a2d35', socks: '#2a2d35', style: 'coat'},
+	suitNavy: {shirt: '#1f2a44', shirt2: '#f4f4f4', shorts: '#1f2a44', socks: '#1f2a44', trim: '#2a3f6b', style: 'suit'},
+	suitTie: {shirt: '#2a2d35', shirt2: '#f4f4f4', shorts: '#2a2d35', socks: '#2a2d35', trim: '#9b1c1c', style: 'suit'},
+	jacketBlack: {shirt: '#1d1f24', shorts: '#1d1f24', socks: '#1d1f24', trim: '#c8102e', style: 'jacket'},
+	jacketRed: {shirt: '#c8102e', shorts: '#1d1f24', socks: '#1d1f24', trim: '#ffffff', style: 'jacket'},
+};
+
